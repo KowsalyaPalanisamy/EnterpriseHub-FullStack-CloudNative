@@ -1,6 +1,7 @@
 using EnterpriseHub.API.Services;
 using EnterpriseHub.API.Data;
 using Microsoft.EntityFrameworkCore;
+using EnterpriseHub.API.AI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +17,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
-
+builder.Services.AddHttpClient<GeminiService>();
+builder.Services.AddScoped<EmployeeAiService>();
 
 
 var app = builder.Build();
